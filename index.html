@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IkazeLearn - Master Kinyarwanda Language</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+        }
+
+        .admin-link {
+            background: var(--warning-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .main-content {
+            padding: 100px 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--bg-gradient);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--bg-gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-speak {
+            background: var(--warning-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        .btn-speak:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .vocab-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-input, .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus, .form-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.2);
+        }
+
+        .filter-select, .form-select {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vocab-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--bg-gradient);
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .word-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--bg-gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .vocab-word {
+            text-align: center;
+        }
+
+        .kinyarwanda {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .english {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .pronunciation {
+            font-size: 1rem;
+            color: #95a5a6;
+            margin-bottom: 1rem;
+        }
+
+        .audio-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+
+        .audio-indicator.has-audio {
+            background: var(--success-color);
+        }
+
+        .audio-indicator.no-audio {
+            background: var(--accent-color);
+        }
+
+        .subtitle-bilingual {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .subtitle-bilingual .kiny {
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        /* Admin Panel Styles */
+        .admin-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .admin-tab.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 15px 20px;
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--secondary-color);
+            background: #e8f5ff;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--success-color);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .message {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+
+        .close-modal:hover {
+            color: #000;
+        }
+
+        .recording-waveform {
+            width: 100%;
+            height: 60px;
+            background: #fff;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .waveform-bar {
+            width: 3px;
+            background: var(--secondary-color);
+            margin: 0 2px;
+            border-radius: 2px;
+            transition: height 0.1s ease;
+        }
+
+        .audio-player {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vocab-controls {
+                flex-direction: column;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+
+            .admin-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="navigateTo('home'); return false;">🇷🇼 IkazeLearn</a>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="navigateTo('vocabulary'); return false;">Vocabulary</a>
+                <a href="#" class="nav-link" onclick="navigateTo('flashcards'); return false;">Flashcards</a>
+                <a href="#" class="nav-link" onclick="navigateTo('sentences'); return false;">Sentences</a>
+                <a href="#" class="nav-link" onclick="navigateTo('quiz'); return false;">Quiz</a>
+                <a href="#" class="nav-link" onclick="navigateTo('practice'); return false;">Practice</a>
+                <a href="#" class="admin-link" onclick="showAdminLogin(); return false;">⚙️ Admin</a>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span>🔥</span>
+                        <span id="streakCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>📚</span>
+                        <span id="wordsLearned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>⭐</span>
+                        <span id="totalScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <h1 style="text-align: center; font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                Ikaze! Welcome to IkazeLearn
+            </h1>
+            <p class="subtitle-bilingual">
+                <span class="kiny">Urubuga rwawe rwo kwiga Ikinyarwanda</span><br>
+                Your comprehensive platform for mastering Kinyarwanda
+            </p>
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="navigateTo('vocabulary')">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Vocabulary</h3>
+                    <p class="card-description">Browse 50+ words with native audio pronunciation</p>
+                </div>
+                <div class="dashboard-card" onclick="navigateTo('flashcards')">
+                    <div class="card-icon">🎴</div>
+                    <h3 class="card-title">Flashcards</h3>
+                    <p class="card-description">Study with interactive flashcards</p>
+                </div>
+                <div class="dashboard-card" onclick="navigateTo('sentences')">
+                    <div class="card-icon">💬</div>
+                    <h3 class="card-title">Sentences</h3>
+                    <p class="card-description">Learn practical phrases and sentence structures</p>
+                </div>
+                <div class="dashboard-card" onclick="navigateTo('quiz')">
+                    <div class="card-icon">📝</div>
+                    <h3 class="card-title">Quizzes</h3>
+                    <p class="card-description">Test your knowledge with quizzes</p>
+                </div>
+                <div class="dashboard-card" onclick="navigateTo('practice')">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">Practice</h3>
+                    <p class="card-description">Fill-in-the-blank and listening exercises</p>
+                </div>
+                <div class="dashboard-card" onclick="navigateTo('admin')">
+                    <div class="card-icon">⚙️</div>
+                    <h3 class="card-title">Admin Panel</h3>
+                    <p class="card-description">Manage content and upload audio files</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+                <h2 class="modal-header">🔐 Admin Login</h2>
+                <form onsubmit="checkAdminPassword(event)">
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="adminPassword" class="form-input" 
+                               placeholder="Enter admin password" required autofocus>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <div id="loginError" style="margin-top: 1rem;"></div>
+                <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 10px; font-size: 0.9rem;">
+                    <strong>Default Password:</strong> learnKinya<br>
+                    <small style="color: #666;">Change this in the admin panel after first login</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Page -->
+        <div id="vocabularyPage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Kinyarwanda Vocabulary</h1>
+            <div class="vocab-controls">
+                <div class="search-container">
+                    <input type="text" id="vocabSearch" class="search-input" placeholder="Search words...">
+                </div>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                </select>
+                <select id="levelFilter" class="filter-select">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div id="vocabGrid" class="vocab-grid"></div>
+        </div>
+
+        <!-- Flashcards Page -->
+        <div id="flashcardsPage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Flashcard Practice</h1>
+            <div class="flashcard-container" style="max-width: 600px; margin: 3rem auto;">
+                <div id="flashcard" class="flashcard" onclick="flipCard()" style="background: white; border-radius: 20px; padding: 4rem 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; cursor: pointer;">
+                    <div class="flashcard-word" id="flashcardWord" style="font-size: 3rem; font-weight: bold; color: var(--primary-color);">Click to start</div>
+                    <div class="flashcard-pronunciation" id="flashcardPronunciation" style="font-size: 1.2rem; color: #999; margin-top: 1rem;"></div>
+                    <div class="flashcard-translation" id="flashcardTranslation" style="font-size: 2rem; color: var(--secondary-color); font-style: italic; display: none;"></div>
+                </div>
+                <div class="flashcard-controls" style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-danger" onclick="markDifficult()">😕 Hard</button>
+                    <button class="btn btn-speak" id="speakFlashcardBtn" onclick="speakCurrentWord()">🔊 Listen</button>
+                    <button class="btn btn-success" onclick="markEasy()">😊 Easy</button>
+                    <button class="btn btn-primary" onclick="nextCard()">Next Card →</button>
+                </div>
+                <div style="text-align: center; margin-top: 2rem; color: #666;">
+                    <span id="cardProgress">Card 0 of 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentences Page -->
+        <div id="sentencesPage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Common Sentences & Phrases</h1>
+            <div class="quiz-container" style="max-width: 800px; margin: 0 auto;">
+                <div id="sentencesList"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Knowledge Quiz</h1>
+            <div class="quiz-container" style="max-width: 800px; margin: 0 auto;">
+                <div id="quizContent">
+                    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Page -->
+        <div id="practicePage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Practice Exercises</h1>
+            <div class="quiz-container" style="max-width: 800px; margin: 0 auto;">
+                <div style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                    <div id="practiceQuestion" style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 2rem; text-align: center;">Loading...</div>
+                    <input type="text" id="practiceInput" class="search-input" 
+                           placeholder="Type your answer here..." 
+                           style="max-width: 500px; margin: 2rem auto; display: block;">
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="btn btn-speak" id="speakPracticeBtn" onclick="speakPracticeWord()">🔊 Listen</button>
+                        <button class="btn btn-primary" onclick="checkPracticeAnswer()">Check Answer</button>
+                        <button class="btn btn-secondary" onclick="skipPracticeQuestion()">Skip</button>
+                    </div>
+                    <div id="practiceResult" style="margin-top: 2rem; text-align: center; font-size: 1.2rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Page -->
+        <div id="adminPage" class="page">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Admin Panel</h1>
+            
+            <div class="admin-container">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('manage')">Manage Words</button>
+                    <button class="admin-tab" onclick="switchAdminTab('add')">Add New Word</button>
+                    <button class="admin-tab" onclick="switchAdminTab('sentences')">Manage Sentences</button>
+                    <button class="admin-tab" onclick="switchAdminTab('settings')">Settings</button>
+                    <button class="admin-tab" onclick="switchAdminTab('export')">Export/Import</button>
+                </div>
+
+                <!-- Manage Words Tab -->
+                <div id="manageTab" class="admin-content active">
+                    <div class="message info">
+                        Click "Edit" to modify words or "Record Audio" to record directly from your microphone. You can also test and delete recordings.
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Kinyarwanda</th>
+                                    <th>English</th>
+                                    <th>Category</th>
+                                    <th>Level</th>
+                                    <th>Audio</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wordsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add New Word Tab -->
+                <div id="addTab" class="admin-content">
+                    <form id="addWordForm" onsubmit="addNewWord(event)">
+                        <div class="form-group">
+                            <label class="form-label">Kinyarwanda Word *</label>
+                            <input type="text" class="form-input" id="newKinyarwanda" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">English Translation *</label>
+                            <input type="text" class="form-input" id="newEnglish" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pronunciation Guide *</label>
+                            <input type="text" class="form-input" id="newPronunciation" placeholder="e.g., moo-rah-ho" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" id="newCategory" required>
+                                <option value="">Select category...</option>
+                                <option value="Greetings">Greetings</option>
+                                <option value="Courtesy">Courtesy</option>
+                                <option value="Basic">Basic</option>
+                                <option value="Family">Family</option>
+                                <option value="Numbers">Numbers</option>
+                                <option value="Food">Food</option>
+                                <option value="Drinks">Drinks</option>
+                                <option value="Verbs">Verbs</option>
+                                <option value="Questions">Questions</option>
+                                <option value="Time">Time</option>
+                                <option value="Colors">Colors</option>
+                                <option value="Places">Places</option>
+                                <option value="Emotions">Emotions</option>
+                                <option value="Relationships">Relationships</option>
+                                <option value="Abstract">Abstract</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Difficulty Level *</label>
+                            <select class="form-select" id="newLevel" required>
+                                <option value="">Select level...</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Audio Recording</label>
+                            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; border: 2px solid #e0e0e0;">
+                                <div id="recordingControls">
+                                    <button type="button" class="btn btn-danger" id="startRecordBtn" onclick="startRecording()">
+                                        🎤 Start Recording
+                                    </button>
+                                    <button type="button" class="btn btn-success" id="stopRecordBtn" onclick="stopRecording()" style="display: none;">
+                                        ⏹️ Stop Recording
+                                    </button>
+                                </div>
+                                <div id="recordingWaveform" class="recording-waveform" style="display: none;">
+                                    <div id="waveformBars"></div>
+                                </div>
+                                <div id="recordingStatus" style="margin-top: 1rem; color: #666; font-size: 0.9rem;"></div>
+                                <div id="audioPlayerContainer" style="display: none;">
+                                    <div class="audio-player">
+                                        <audio id="recordingPreview" controls style="width: 100%; margin-bottom: 1rem;"></audio>
+                                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                            <button type="button" class="btn btn-primary btn-small" onclick="playRecording()">
+                                                🔊 Play
+                                            </button>
+                                            <button type="button" class="btn btn-warning btn-small" onclick="reRecord()">
+                                                🔄 Record Again
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-small" onclick="clearRecording()">
+                                                🗑️ Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Word</button>
+                    </form>
+                </div>
+
+                <!-- Manage Sentences Tab -->
+                <div id="sentencesTab" class="admin-content">
+                    <div class="message info">
+                        Manage sentences and their audio recordings here.
+                    </div>
+                    <div id="sentencesManagement">
+                        <!-- Sentences management will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="admin-content">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Change Admin Password</h3>
+                    <form onsubmit="changeAdminPassword(event)">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-input" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-input" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change Password</button>
+                    </form>
+                    <hr style="margin: 2rem 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Admin Actions</h3>
+                    <button class="btn btn-warning" onclick="logoutAdmin()">🚪 Logout</button>
+                </div>
+
+                <!-- Export/Import Tab -->
+                <div id="exportTab" class="admin-content">
+                    <div class="form-group">
+                        <label class="form-label">Export Data</label>
+                        <p style="color: #666; margin-bottom: 1rem;">Download all vocabulary and sentences as JSON file</p>
+                        <button class="btn btn-success" onclick="exportData()">📥 Download Data</button>
+                    </div>
+                    <hr style="margin: 2rem 0;">
+                    <div class="form-group">
+                        <label class="form-label">Import Data</label>
+                        <p style="color: #666; margin-bottom: 1rem;">Upload a JSON file to import vocabulary</p>
+                        <div class="file-input-wrapper">
+                            <input type="file" class="file-input" id="importFile" accept=".json" onchange="importData(event)">
+                            <label for="importFile" class="file-input-label">
+                                📤 Click to upload JSON file
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial vocabulary data
+        let vocabularyData = [
+            { id: 1, kinyarwanda: "Muraho", english: "Hello", pronunciation: "moo-rah-ho", category: "Greetings", level: "beginner", audioFile: null },
+            { id: 2, kinyarwanda: "Mwaramutse", english: "Good morning", pronunciation: "mwa-ra-moot-seh", category: "Greetings", level: "beginner", audioFile: null },
+            { id: 3, kinyarwanda: "Mwiriwe", english: "Good evening", pronunciation: "mwee-ree-weh", category: "Greetings", level: "beginner", audioFile: null },
+            { id: 4, kinyarwanda: "Murakoze", english: "Thank you", pronunciation: "moo-rah-ko-zeh", category: "Courtesy", level: "beginner", audioFile: null },
+            { id: 5, kinyarwanda: "Yego", english: "Yes", pronunciation: "yeh-go", category: "Basic", level: "beginner", audioFile: null },
+            { id: 6, kinyarwanda: "Oya", english: "No", pronunciation: "oh-yah", category: "Basic", level: "beginner", audioFile: null },
+            { id: 7, kinyarwanda: "Amazi", english: "Water", pronunciation: "ah-mah-zee", category: "Drinks", level: "beginner", audioFile: null },
+            { id: 8, kinyarwanda: "Ikawa", english: "Coffee", pronunciation: "ee-kah-wah", category: "Drinks", level: "beginner", audioFile: null }
+        ];
+
+        let sentencesData = [
+            { id: 1, kinyarwanda: "Mwaramutse, amakuru?", english: "Good morning, how are you?", category: "Greetings", audioFile: null },
+            { id: 2, kinyarwanda: "Ni meza, urakoze.", english: "I'm fine, thank you.", category: "Greetings", audioFile: null }
+        ];
+
+        let userProgress = {
+            wordsLearned: 0,
+            totalScore: 0,
+            streak: 0,
+            masteredWords: [],
+            difficultWords: []
+        };
+
+        let currentFlashcardIndex = 0;
+        let flashcardDeck = [];
+        let isFlipped = false;
+        let currentPracticeWord = null;
+        let audioCache = {};
+        let isAdminLoggedIn = false;
+        let adminPassword = 'learnKinya'; // Default password
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+
+        // Load saved password
+        function loadAdminPassword() {
+            const saved = localStorage.getItem('ikazeLearnAdminPassword');
+            if (saved) {
+                adminPassword = saved;
+            }
+        }
+
+        // Admin Login Functions
+        window.showAdminLogin = function() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('adminPassword').focus();
+        }
+
+        window.closeLoginModal = function() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').innerHTML = '';
+        }
+
+        window.checkAdminPassword = function(event) {
+            event.preventDefault();
+            const enteredPassword = document.getElementById('adminPassword').value;
+            
+            if (enteredPassword === adminPassword) {
+                isAdminLoggedIn = true;
+                closeLoginModal();
+                navigateTo('admin');
+                showMessage('Login successful! Welcome admin.', 'success');
+            } else {
+                document.getElementById('loginError').innerHTML = 
+                    '<div class="message error">Incorrect password. Please try again.</div>';
+            }
+        }
+
+        window.logoutAdmin = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                isAdminLoggedIn = false;
+                navigateTo('home');
+                showMessage('Logged out successfully', 'info');
+            }
+        }
+
+        window.changeAdminPassword = function(event) {
+            event.preventDefault();
+            
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            if (current !== adminPassword) {
+                showMessage('Current password is incorrect', 'error');
+                return;
+            }
+            
+            if (newPass.length < 6) {
+                showMessage('New password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            if (newPass !== confirm) {
+                showMessage('New passwords do not match', 'error');
+                return;
+            }
+            
+            adminPassword = newPass;
+            localStorage.setItem('ikazeLearnAdminPassword', adminPassword);
+            
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            showMessage('Password changed successfully!', 'success');
+        }
+
+        // Audio Management
+        function playAudio(audioFile) {
+            if (!audioFile) {
+                showMessage('No audio available for this word yet', 'error');
+                return;
+            }
+            
+            if (audioCache[audioFile]) {
+                audioCache[audioFile].currentTime = 0;
+                audioCache[audioFile].play();
+            } else {
+                const audio = new Audio(audioFile);
+                audioCache[audioFile] = audio;
+                audio.play().catch(err => {
+                    console.error('Audio playback failed:', err);
+                    showMessage('Could not play audio file', 'error');
+                });
+            }
+        }
+
+        function showMessage(text, type = 'info') {
+            const existingMsg = document.querySelector('.floating-message');
+            if (existingMsg) existingMsg.remove();
+            
+            const msg = document.createElement('div');
+            msg.className = `message ${type} floating-message`;
+            msg.textContent = text;
+            msg.style.position = 'fixed';
+            msg.style.top = '100px';
+            msg.style.right = '20px';
+            msg.style.zIndex = '10000';
+            msg.style.maxWidth = '400px';
+            document.body.appendChild(msg);
+            
+            setTimeout(() => msg.remove(), 3000);
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            // Check admin authentication
+            if (page === 'admin' && !isAdminLoggedIn) {
+                showAdminLogin();
+                return;
+            }
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page + 'Page').classList.add('active');
+            
+            if (page === 'vocabulary') {
+                displayVocabulary();
+            } else if (page === 'flashcards') {
+                initializeFlashcards();
+            } else if (page === 'sentences') {
+                displaySentences();
+            } else if (page === 'practice') {
+                startPractice();
+            } else if (page === 'admin') {
+                loadAdminPanel();
+            }
+        }
+
+        window.navigateTo = navigateTo;
+
+        // Vocabulary Display
+        function displayVocabulary(filterCategory = 'all', filterLevel = 'all', searchTerm = '') {
+            let filtered = vocabularyData;
+            
+            if (filterCategory !== 'all') {
+                filtered = filtered.filter(word => word.category === filterCategory);
+            }
+            
+            if (filterLevel !== 'all') {
+                filtered = filtered.filter(word => word.level === filterLevel);
+            }
+            
+            if (searchTerm) {
+                filtered = filtered.filter(word => 
+                    word.kinyarwanda.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    word.english.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            const grid = document.getElementById('vocabGrid');
+            grid.innerHTML = filtered.map(word => `
+                <div class="vocab-card">
+                    <div class="word-category">${word.category}</div>
+                    <div class="vocab-word">
+                        <div class="kinyarwanda">
+                            ${word.kinyarwanda}
+                            <span class="audio-indicator ${word.audioFile ? 'has-audio' : 'no-audio'}" 
+                                  title="${word.audioFile ? 'Has audio' : 'No audio yet'}"></span>
+                        </div>
+                        <div class="english">${word.english}</div>
+                        <div class="pronunciation">[${word.pronunciation}]</div>
+                        <button class="btn btn-speak" onclick="playWordAudio(${word.id})" 
+                                ${!word.audioFile ? 'disabled' : ''}>
+                            🔊 ${word.audioFile ? 'Listen' : 'No Audio'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const categories = [...new Set(vocabularyData.map(w => w.category))];
+            const categoryFilter = document.getElementById('categoryFilter');
+            if (categoryFilter && categoryFilter.options.length === 1) {
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    categoryFilter.appendChild(option);
+                });
+            }
+        }
+
+        window.playWordAudio = function(wordId) {
+            const word = vocabularyData.find(w => w.id === wordId);
+            if (word && word.audioFile) {
+                playAudio(word.audioFile);
+            }
+        }
+
+        // Flashcards
+        function initializeFlashcards() {
+            flashcardDeck = [...vocabularyData].sort(() => Math.random() - 0.5);
+            currentFlashcardIndex = 0;
+            showFlashcard();
+        }
+
+        function showFlashcard() {
+            if (currentFlashcardIndex >= flashcardDeck.length) {
+                currentFlashcardIndex = 0;
+                flashcardDeck = [...vocabularyData].sort(() => Math.random() - 0.5);
+            }
+            
+            const card = flashcardDeck[currentFlashcardIndex];
+            document.getElementById('flashcardWord').textContent = card.kinyarwanda;
+            document.getElementById('flashcardPronunciation').textContent = `[${card.pronunciation}]`;
+            document.getElementById('flashcardTranslation').textContent = card.english;
+            document.getElementById('flashcardTranslation').style.display = 'none';
+            document.getElementById('cardProgress').textContent = 
+                `Card ${currentFlashcardIndex + 1} of ${flashcardDeck.length}`;
+            
+            const speakBtn = document.getElementById('speakFlashcardBtn');
+            speakBtn.disabled = !card.audioFile;
+            speakBtn.textContent = card.audioFile ? '🔊 Listen' : '🔊 No Audio';
+            
+            isFlipped = false;
+        }
+
+        window.flipCard = function() {
+            const translation = document.getElementById('flashcardTranslation');
+            translation.style.display = isFlipped ? 'none' : 'block';
+            isFlipped = !isFlipped;
+        }
+
+        window.nextCard = function() {
+            currentFlashcardIndex++;
+            showFlashcard();
+        }
+
+        window.markEasy = function() {
+            const card = flashcardDeck[currentFlashcardIndex];
+            if (!userProgress.masteredWords.includes(card.id)) {
+                userProgress.masteredWords.push(card.id);
+                userProgress.wordsLearned++;
+                updateProgressDisplay();
+            }
+            nextCard();
+        }
+
+        window.markDifficult = function() {
+            const card = flashcardDeck[currentFlashcardIndex];
+            if (!userProgress.difficultWords.includes(card.id)) {
+                userProgress.difficultWords.push(card.id);
+            }
+            nextCard();
+        }
+
+        window.speakCurrentWord = function() {
+            const card = flashcardDeck[currentFlashcardIndex];
+            if (card.audioFile) {
+                playAudio(card.audioFile);
+            } else {
+                showMessage('No audio available for this word', 'error');
+            }
+        }
+
+        // Sentences
+        function displaySentences() {
+            const container = document.getElementById('sentencesList');
+            container.innerHTML = sentencesData.map(sentence => `
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                    <div style="font-size: 1.8rem; color: var(--primary-color); margin-bottom: 1rem; font-weight: 500;">
+                        ${sentence.kinyarwanda}
+                        <span class="audio-indicator ${sentence.audioFile ? 'has-audio' : 'no-audio'}" 
+                              title="${sentence.audioFile ? 'Has audio' : 'No audio yet'}"></span>
+                    </div>
+                    <div style="font-size: 1.3rem; color: #7f8c8d; font-style: italic; margin-bottom: 1rem;">
+                        ${sentence.english}
+                    </div>
+                    <button class="btn btn-speak" onclick="playSentenceAudio(${sentence.id})" 
+                            ${!sentence.audioFile ? 'disabled' : ''}>
+                        🔊 ${sentence.audioFile ? 'Listen' : 'No Audio'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.playSentenceAudio = function(sentenceId) {
+            const sentence = sentencesData.find(s => s.id === sentenceId);
+            if (sentence && sentence.audioFile) {
+                playAudio(sentence.audioFile);
+            }
+        }
+
+        // Practice
+        function startPractice() {
+            loadPracticeQuestion();
+        }
+
+        function loadPracticeQuestion() {
+            currentPracticeWord = vocabularyData[Math.floor(Math.random() * vocabularyData.length)];
+            
+            document.getElementById('practiceQuestion').textContent = 
+                `What is "${currentPracticeWord.english}" in Kinyarwanda?`;
+            
+            document.getElementById('practiceInput').value = '';
+            document.getElementById('practiceResult').innerHTML = '';
+            
+            const speakBtn = document.getElementById('speakPracticeBtn');
+            speakBtn.disabled = !currentPracticeWord.audioFile;
+            speakBtn.textContent = currentPracticeWord.audioFile ? '🔊 Listen' : '🔊 No Audio';
+        }
+
+        window.speakPracticeWord = function() {
+            if (currentPracticeWord && currentPracticeWord.audioFile) {
+                playAudio(currentPracticeWord.audioFile);
+            }
+        }
+
+        window.checkPracticeAnswer = function() {
+            const userAnswer = document.getElementById('practiceInput').value.trim().toLowerCase();
+            const correctAnswer = currentPracticeWord.kinyarwanda.toLowerCase();
+            
+            const resultDiv = document.getElementById('practiceResult');
+            
+            if (userAnswer === correctAnswer) {
+                resultDiv.innerHTML = `
+                    <div class="message success">
+                        ✓ Correct! "${currentPracticeWord.kinyarwanda}" means "${currentPracticeWord.english}"
+                    </div>
+                `;
+                userProgress.totalScore += 5;
+                updateProgressDisplay();
+                setTimeout(loadPracticeQuestion, 2000);
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="message error">
+                        ✗ Not quite. The correct answer is "${currentPracticeWord.kinyarwanda}"<br>
+                        <small>Pronunciation: [${currentPracticeWord.pronunciation}]</small>
+                    </div>
+                `;
+            }
+        }
+
+        window.skipPracticeQuestion = function() {
+            loadPracticeQuestion();
+        }
+
+        // Quiz
+        window.startQuiz = function() {
+            showMessage('Quiz feature coming soon!', 'info');
+        }
+
+        // Progress
+        function updateProgressDisplay() {
+            document.getElementById('wordsLearned').textContent = userProgress.wordsLearned;
+            document.getElementById('totalScore').textContent = userProgress.totalScore;
+            document.getElementById('streakCount').textContent = userProgress.streak;
+            
+            localStorage.setItem('ikazeLearnProgress', JSON.stringify(userProgress));
+            localStorage.setItem('ikazeLearnVocab', JSON.stringify(vocabularyData));
+            localStorage.setItem('ikazeLearnSentences', JSON.stringify(sentencesData));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('ikazeLearnProgress');
+            if (saved) {
+                userProgress = JSON.parse(saved);
+                updateProgressDisplay();
+            }
+            
+            const savedVocab = localStorage.getItem('ikazeLearnVocab');
+            if (savedVocab) {
+                vocabularyData = JSON.parse(savedVocab);
+            }
+            
+            const savedSentences = localStorage.getItem('ikazeLearnSentences');
+            if (savedSentences) {
+                sentencesData = JSON.parse(savedSentences);
+            }
+        }
+
+        // Admin Panel
+        function loadAdminPanel() {
+            populateWordsTable();
+        }
+
+        function populateWordsTable() {
+            const tbody = document.getElementById('wordsTableBody');
+            tbody.innerHTML = vocabularyData.map(word => `
+                <tr>
+                    <td><strong>${word.kinyarwanda}</strong></td>
+                    <td>${word.english}</td>
+                    <td>${word.category}</td>
+                    <td><span style="text-transform: capitalize;">${word.level}</span></td>
+                    <td>
+                        <span class="audio-indicator ${word.audioFile ? 'has-audio' : 'no-audio'}"></span>
+                        ${word.audioFile ? 'Yes' : 'No'}
+                        ${word.audioFile ? `
+                            <button class="btn btn-speak btn-small" onclick="playWordAudio(${word.id})" style="margin-left: 5px;">🔊</button>
+                            <button class="btn btn-warning btn-small" onclick="deleteWordAudio(${word.id})" style="margin-left: 5px;">🗑️</button>
+                        ` : ''}
+                    </td>
+                    <td class="action-buttons">
+                        <button class="btn btn-primary btn-small" onclick="editWord(${word.id})">Edit</button>
+                        <button class="btn ${word.audioFile ? 'btn-warning' : 'btn-success'} btn-small" onclick="recordAudioForWord(${word.id})">
+                            ${word.audioFile ? '🎤 Re-record' : '🎤 Record'}
+                        </button>
+                        <button class="btn btn-danger btn-small" onclick="deleteWord(${word.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        window.switchAdminTab = function(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        window.addNewWord = function(event) {
+            event.preventDefault();
+            
+            const newWord = {
+                id: Math.max(...vocabularyData.map(w => w.id), 0) + 1,
+                kinyarwanda: document.getElementById('newKinyarwanda').value,
+                english: document.getElementById('newEnglish').value,
+                pronunciation: document.getElementById('newPronunciation').value,
+                category: document.getElementById('newCategory').value,
+                level: document.getElementById('newLevel').value,
+                audioFile: null
+            };
+            
+            // Check if there's a recorded audio
+            const recordingPreview = document.getElementById('recordingPreview');
+            if (recordingPreview.src && recordingPreview.src.startsWith('blob:')) {
+                // Convert blob to data URL
+                fetch(recordingPreview.src)
+                    .then(res => res.blob())
+                    .then(blob => {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            newWord.audioFile = e.target.result;
+                            vocabularyData.push(newWord);
+                            updateProgressDisplay();
+                            populateWordsTable();
+                            showMessage('Word added successfully with audio!', 'success');
+                            document.getElementById('addWordForm').reset();
+                            clearRecording();
+                        };
+                        reader.readAsDataURL(blob);
+                    });
+            } else {
+                vocabularyData.push(newWord);
+                updateProgressDisplay();
+                populateWordsTable();
+                showMessage('Word added successfully!', 'success');
+                document.getElementById('addWordForm').reset();
+            }
+        }
+
+        // Audio Recording Functions
+        let recordingTimer = null;
+        let audioContext = null;
+        let analyser = null;
+        let animationId = null;
+
+        window.startRecording = async function() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                // Setup audio visualization
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                const source = audioContext.createMediaStreamSource(stream);
+                source.connect(analyser);
+                analyser.fftSize = 64;
+                
+                document.getElementById('recordingWaveform').style.display = 'flex';
+                visualizeAudio();
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const preview = document.getElementById('recordingPreview');
+                    preview.src = audioUrl;
+                    
+                    document.getElementById('audioPlayerContainer').style.display = 'block';
+                    document.getElementById('recordingWaveform').style.display = 'none';
+                    document.getElementById('recordingStatus').innerHTML = 
+                        '<span style="color: var(--success-color);">✓ Recording complete! You can play, save, or record again.</span>';
+                    
+                    // Stop visualization
+                    if (animationId) {
+                        cancelAnimationFrame(animationId);
+                    }
+                    
+                    // Stop all tracks
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                
+                document.getElementById('startRecordBtn').style.display = 'none';
+                document.getElementById('stopRecordBtn').style.display = 'inline-block';
+                document.getElementById('recordingStatus').innerHTML = 
+                    '<span style="color: var(--accent-color);">🔴 Recording... Click "Stop Recording" when done</span>';
+                
+            } catch (err) {
+                console.error('Error accessing microphone:', err);
+                showMessage('Could not access microphone. Please allow microphone access.', 'error');
+            }
+        }
+
+        function visualizeAudio() {
+            const waveformContainer = document.getElementById('waveformBars');
+            if (!waveformContainer) return;
+            
+            // Create bars if they don't exist
+            if (waveformContainer.children.length === 0) {
+                for (let i = 0; i < 20; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = 'waveform-bar';
+                    bar.style.height = '5px';
+                    waveformContainer.appendChild(bar);
+                }
+            }
+            
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+            
+            function draw() {
+                animationId = requestAnimationFrame(draw);
+                analyser.getByteFrequencyData(dataArray);
+                
+                const bars = waveformContainer.children;
+                const step = Math.floor(bufferLength / bars.length);
+                
+                for (let i = 0; i < bars.length; i++) {
+                    const value = dataArray[i * step];
+                    const percent = value / 255;
+                    const height = Math.max(5, percent * 50);
+                    bars[i].style.height = height + 'px';
+                }
+            }
+            
+            draw();
+        }
+
+        window.stopRecording = function() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                
+                document.getElementById('startRecordBtn').style.display = 'inline-block';
+                document.getElementById('stopRecordBtn').style.display = 'none';
+            }
+        }
+
+        window.playRecording = function() {
+            const preview = document.getElementById('recordingPreview');
+            if (preview.src) {
+                preview.play();
+            }
+        }
+
+        window.reRecord = function() {
+            if (confirm('Are you sure you want to discard this recording and record again?')) {
+                clearRecording();
+                setTimeout(() => startRecording(), 300);
+            }
+        }
+
+        window.clearRecording = function() {
+            const preview = document.getElementById('recordingPreview');
+            if (preview.src) {
+                URL.revokeObjectURL(preview.src);
+                preview.src = '';
+            }
+            
+            document.getElementById('audioPlayerContainer').style.display = 'none';
+            document.getElementById('startRecordBtn').style.display = 'inline-block';
+            document.getElementById('stopRecordBtn').style.display = 'none';
+            document.getElementById('recordingWaveform').style.display = 'none';
+            document.getElementById('recordingStatus').innerHTML = '';
+            audioChunks = [];
+        }
+
+        window.deleteWordAudio = function(wordId) {
+            if (confirm('Are you sure you want to delete the audio for this word?')) {
+                const word = vocabularyData.find(w => w.id === wordId);
+                if (word) {
+                    word.audioFile = null;
+                    updateProgressDisplay();
+                    populateWordsTable();
+                    showMessage('Audio deleted successfully!', 'success');
+                }
+            }
+        }
+
+        window.recordAudioForWord = async function(wordId) {
+            const word = vocabularyData.find(w => w.id === wordId);
+            if (!word) return;
+            
+            // Create a modal for recording
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <span class="close-modal" onclick="this.closest('.modal').remove()">&times;</span>
+                    <h2 class="modal-header">🎤 Record Audio</h2>
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary-color);">${word.kinyarwanda}</h3>
+                        <p style="color: #666;">${word.english}</p>
+                    </div>
+                    <div id="modalRecordControls" style="text-align: center; margin: 1.5rem 0;">
+                        <button class="btn btn-danger" onclick="modalStartRecording()">🎤 Start Recording</button>
+                    </div>
+                    <div id="modalWaveform" class="recording-waveform" style="display: none;">
+                        <div id="modalWaveformBars"></div>
+                    </div>
+                    <div id="modalStatus" style="text-align: center; margin: 1rem 0;"></div>
+                    <div id="modalAudioPlayer" style="display: none;">
+                        <div class="audio-player">
+                            <audio id="modalPreview" controls style="width: 100%; margin-bottom: 1rem;"></audio>
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                                <button class="btn btn-primary" onclick="document.getElementById('modalPreview').play()">🔊 Play</button>
+                                <button class="btn btn-warning" onclick="modalReRecord()">🔄 Record Again</button>
+                                <button class="btn btn-success" onclick="modalSaveAudio(${wordId})">💾 Save Audio</button>
+                                <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            let modalRecorder = null;
+            let modalChunks = [];
+            let modalStream = null;
+            let modalAudioContext = null;
+            let modalAnalyser = null;
+            let modalAnimationId = null;
+            
+            window.modalStartRecording = async function() {
+                try {
+                    modalStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    modalRecorder = new MediaRecorder(modalStream);
+                    modalChunks = [];
+                    
+                    // Setup visualization
+                    modalAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    modalAnalyser = modalAudioContext.createAnalyser();
+                    const source = modalAudioContext.createMediaStreamSource(modalStream);
+                    source.connect(modalAnalyser);
+                    modalAnalyser.fftSize = 64;
+                    
+                    const waveformContainer = document.getElementById('modalWaveformBars');
+                    waveformContainer.innerHTML = '';
+                    for (let i = 0; i < 20; i++) {
+                        const bar = document.createElement('div');
+                        bar.className = 'waveform-bar';
+                        bar.style.height = '5px';
+                        waveformContainer.appendChild(bar);
+                    }
+                    
+                    document.getElementById('modalWaveform').style.display = 'flex';
+                    
+                    function visualize() {
+                        modalAnimationId = requestAnimationFrame(visualize);
+                        const bufferLength = modalAnalyser.frequencyBinCount;
+                        const dataArray = new Uint8Array(bufferLength);
+                        modalAnalyser.getByteFrequencyData(dataArray);
+                        
+                        const bars = waveformContainer.children;
+                        const step = Math.floor(bufferLength / bars.length);
+                        
+                        for (let i = 0; i < bars.length; i++) {
+                            const value = dataArray[i * step];
+                            const percent = value / 255;
+                            const height = Math.max(5, percent * 50);
+                            bars[i].style.height = height + 'px';
+                        }
+                    }
+                    visualize();
+                    
+                    modalRecorder.ondataavailable = (event) => {
+                        modalChunks.push(event.data);
+                    };
+                    
+                    modalRecorder.onstop = () => {
+                        const audioBlob = new Blob(modalChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        document.getElementById('modalPreview').src = audioUrl;
+                        
+                        document.getElementById('modalAudioPlayer').style.display = 'block';
+                        document.getElementById('modalWaveform').style.display = 'none';
+                        document.getElementById('modalRecordControls').innerHTML = '';
+                        document.getElementById('modalStatus').innerHTML = 
+                            '<span style="color: var(--success-color);">✓ Recording complete!</span>';
+                        
+                        if (modalAnimationId) cancelAnimationFrame(modalAnimationId);
+                        if (modalStream) modalStream.getTracks().forEach(track => track.stop());
+                    };
+                    
+                    modalRecorder.start();
+                    document.getElementById('modalRecordControls').innerHTML = 
+                        '<button class="btn btn-success" onclick="modalStopRecording()">⏹️ Stop Recording</button>';
+                    document.getElementById('modalStatus').innerHTML = 
+                        '<span style="color: var(--accent-color);">🔴 Recording... Speak clearly!</span>';
+                    
+                } catch (err) {
+                    document.getElementById('modalStatus').innerHTML = 
+                        '<span style="color: var(--accent-color);">❌ Microphone access denied</span>';
+                }
+            }
+            
+            window.modalStopRecording = function() {
+                if (modalRecorder) modalRecorder.stop();
+            }
+            
+            window.modalReRecord = function() {
+                document.getElementById('modalAudioPlayer').style.display = 'none';
+                document.getElementById('modalRecordControls').innerHTML = 
+                    '<button class="btn btn-danger" onclick="modalStartRecording()">🎤 Start Recording</button>';
+                document.getElementById('modalStatus').innerHTML = '';
+                
+                const preview = document.getElementById('modalPreview');
+                if (preview.src) URL.revokeObjectURL(preview.src);
+                preview.src = '';
+            }
+            
+            window.modalSaveAudio = function(wordId) {
+                const preview = document.getElementById('modalPreview');
+                if (preview.src && preview.src.startsWith('blob:')) {
+                    fetch(preview.src)
+                        .then(res => res.blob())
+                        .then(blob => {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                const word = vocabularyData.find(w => w.id === wordId);
+                                if (word) {
+                                    word.audioFile = e.target.result;
+                                    updateProgressDisplay();
+                                    populateWordsTable();
+                                    showMessage(`Audio saved for "${word.kinyarwanda}"!`, 'success');
+                                    document.querySelector('.modal').remove();
+                                }
+                            };
+                            reader.readAsDataURL(blob);
+                        });
+                }
+            }
+        }
+
+        window.editWord = function(wordId) {
+            const word = vocabularyData.find(w => w.id === wordId);
+            if (!word) return;
+            
+            const newKinyarwanda = prompt('Kinyarwanda:', word.kinyarwanda);
+            if (newKinyarwanda === null) return;
+            
+            const newEnglish = prompt('English:', word.english);
+            if (newEnglish === null) return;
+            
+            const newPronunciation = prompt('Pronunciation:', word.pronunciation);
+            if (newPronunciation === null) return;
+            
+            word.kinyarwanda = newKinyarwanda || word.kinyarwanda;
+            word.english = newEnglish || word.english;
+            word.pronunciation = newPronunciation || word.pronunciation;
+            
+            updateProgressDisplay();
+            populateWordsTable();
+            showMessage('Word updated!', 'success');
+        }
+
+        window.deleteWord = function(wordId) {
+            if (confirm('Are you sure you want to delete this word?')) {
+                vocabularyData = vocabularyData.filter(w => w.id !== wordId);
+                updateProgressDisplay();
+                populateWordsTable();
+                showMessage('Word deleted!', 'success');
+            }
+        }
+
+        window.exportData = function() {
+            const data = {
+                vocabulary: vocabularyData,
+                sentences: sentencesData,
+                exported: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ikazelearn-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showMessage('Data exported successfully!', 'success');
+        }
+
+        window.importData = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.vocabulary) vocabularyData = data.vocabulary;
+                    if (data.sentences) sentencesData = data.sentences;
+                    updateProgressDisplay();
+                    populateWordsTable();
+                    showMessage('Data imported successfully!', 'success');
+                } catch (err) {
+                    showMessage('Error importing data: Invalid file format', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // File input display
+        document.addEventListener('change', function(e) {
+            // Removed old file upload listener
+        });
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminPassword();
+            loadProgress();
+            
+            const vocabSearch = document.getElementById('vocabSearch');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const levelFilter = document.getElementById('levelFilter');
+            
+            if (vocabSearch) {
+                vocabSearch.addEventListener('input', function() {
+                    displayVocabulary(categoryFilter?.value, levelFilter?.value, this.value);
+                });
+            }
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', function() {
+                    displayVocabulary(this.value, levelFilter?.value, vocabSearch?.value);
+                });
+            }
+            
+            if (levelFilter) {
+                levelFilter.addEventListener('change', function() {
+                    displayVocabulary(categoryFilter?.value, this.value, vocabSearch?.value);
+                });
+            }
+
+            const practiceInput = document.getElementById('practiceInput');
+            if (practiceInput) {
+                practiceInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        checkPracticeAnswer();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
